@@ -3,147 +3,137 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import {
   Heart, Dumbbell, Brain, Activity, Waves, Zap,
-  ArrowRight, Clock, Users, Star, CheckCircle2,
+  ArrowRight, Clock, CheckCircle2, ChevronRight,
 } from "lucide-react";
 
 const services = [
   {
-    icon: Heart,
-    title: "Physiotherapy",
-    subtitle: "Clinical Rehabilitation",
-    desc: "Evidence-based physiotherapy for musculoskeletal conditions, post-surgical recovery, and chronic pain management. Our certified physiotherapists use the latest manual therapy and exercise rehabilitation techniques.",
-    duration: "45–60 min",
-    price: "₹1,200",
-    tags: ["Pain Management", "Rehabilitation", "Sports Injury", "Post-Surgery"],
-    color: "rose",
+    icon: Heart, tag: "Physiotherapy", title: "Clinical Rehabilitation",
+    desc: "Evidence-based physiotherapy for musculoskeletal conditions, post-surgical recovery, and chronic pain. Manual therapy, dry needling, and exercise rehab.",
+    duration: "45–60 min", price: "₹1,200",
+    accent: "#FF3B3B", bar: "bg-[#FF3B3B]",
+    tags: ["Pain Management", "Rehab", "Sports Injury", "Post-Surgery"],
     popular: true,
   },
   {
-    icon: Dumbbell,
-    title: "Personal Training",
-    subtitle: "One-on-One Coaching",
-    desc: "Bespoke fitness programming designed around your goals, fitness level, and lifestyle. Strength, conditioning, weight loss, or athletic performance — our trainers deliver measurable results.",
-    duration: "60 min",
-    price: "₹900",
-    tags: ["Strength", "Conditioning", "Weight Loss", "Athletic Performance"],
-    color: "amber",
+    icon: Dumbbell, tag: "Performance", title: "Personal Training",
+    desc: "Bespoke 1-on-1 programming calibrated to your physiology and goals. Strength, conditioning, body recomposition, or athletic performance.",
+    duration: "60 min", price: "₹900",
+    accent: "#FFB800", bar: "bg-[#FFB800]",
+    tags: ["Strength", "Conditioning", "Body Recomp", "Athletic"],
     popular: false,
   },
   {
-    icon: Activity,
-    title: "Sports Recovery",
-    subtitle: "Athlete Recovery Protocol",
-    desc: "Comprehensive sports massage, foam rolling, and recovery modalities (cupping, TENS, ultrasound) to accelerate healing, reduce DOMS, and keep athletes performing at peak.",
-    duration: "30–60 min",
-    price: "₹800",
-    tags: ["Massage", "Cupping", "TENS Therapy", "DOMS Relief"],
-    color: "sky",
+    icon: Activity, tag: "Recovery", title: "Sports Recovery",
+    desc: "Full-spectrum sports recovery — deep tissue massage, cupping, TENS therapy, and percussion. Designed for athletes who can't afford downtime.",
+    duration: "30–60 min", price: "₹800",
+    accent: "#00D4FF", bar: "bg-[#00D4FF]",
+    tags: ["Massage", "Cupping", "TENS", "DOMS Relief"],
     popular: false,
   },
   {
-    icon: Brain,
-    title: "Mental Wellness",
-    subtitle: "Mind-Body Balance",
-    desc: "Guided mindfulness sessions, breathing exercises, and stress management coaching. Designed for professionals dealing with burnout, anxiety, or sleep disruption.",
-    duration: "45 min",
-    price: "₹700",
-    tags: ["Mindfulness", "Breathing", "Stress Relief", "Sleep Health"],
-    color: "violet",
+    icon: Brain, tag: "Wellness", title: "Mental Performance",
+    desc: "Guided mindfulness, HRV breathwork, and cognitive stress-management. Purpose-built for high-performance professionals and burnout recovery.",
+    duration: "45 min", price: "₹700",
+    accent: "#A78BFA", bar: "bg-[#A78BFA]",
+    tags: ["Mindfulness", "HRV", "Stress", "Sleep Coaching"],
     popular: false,
   },
   {
-    icon: Waves,
-    title: "Yoga Therapy",
-    subtitle: "Therapeutic Yoga",
-    desc: "Medical yoga targeting specific health conditions — back pain, PCOD, hypertension, and more. Small-group and private sessions led by certified yoga therapists.",
-    duration: "60 min",
-    price: "₹600",
-    tags: ["Back Pain", "Flexibility", "Breathwork", "Group/Private"],
-    color: "emerald",
+    icon: Waves, tag: "Yoga", title: "Therapeutic Yoga",
+    desc: "Medical yoga targeting specific conditions — PCOD, hypertension, lumbar issues. Small-group and private sessions with certified yoga therapists.",
+    duration: "60 min", price: "₹600",
+    accent: "#39D353", bar: "bg-[#39D353]",
+    tags: ["Back Pain", "Flexibility", "Breathwork", "Group"],
     popular: false,
   },
   {
-    icon: Zap,
-    title: "Electrotherapy",
-    subtitle: "Advanced Modalities",
-    desc: "TENS, IFT, ultrasound therapy, and laser therapy administered by trained physiotherapists for acute and chronic conditions. Precise, data-driven treatment protocols.",
-    duration: "20–30 min",
-    price: "₹500",
-    tags: ["TENS", "IFT", "Ultrasound", "Laser Therapy"],
-    color: "orange",
+    icon: Zap, tag: "Electrotherapy", title: "Advanced Modalities",
+    desc: "IFT, ultrasound, TENS, laser therapy — precision electrotherapy administered by senior physiotherapists using clinical-grade equipment.",
+    duration: "20–30 min", price: "₹500",
+    accent: "#FF8C00", bar: "bg-[#FF8C00]",
+    tags: ["IFT", "Ultrasound", "Laser", "TENS"],
     popular: false,
   },
 ];
 
-const colorMap: Record<string, { badge: string; icon: string; border: string; glow: string }> = {
-  rose:    { badge: "bg-rose-400/10 text-rose-400 border-rose-400/20",    icon: "text-rose-400 bg-rose-400/10",    border: "border-rose-500/20",    glow: "hover:shadow-[0_0_30px_rgba(244,63,94,0.1)]" },
-  amber:   { badge: "bg-amber-400/10 text-amber-400 border-amber-400/20", icon: "text-amber-400 bg-amber-400/10", border: "border-amber-500/20",   glow: "hover:shadow-[0_0_30px_rgba(245,158,11,0.1)]" },
-  sky:     { badge: "bg-sky-400/10 text-sky-400 border-sky-400/20",       icon: "text-sky-400 bg-sky-400/10",     border: "border-sky-500/20",     glow: "hover:shadow-[0_0_30px_rgba(14,165,233,0.1)]" },
-  violet:  { badge: "bg-violet-400/10 text-violet-400 border-violet-400/20", icon: "text-violet-400 bg-violet-400/10", border: "border-violet-500/20", glow: "hover:shadow-[0_0_30px_rgba(167,139,250,0.1)]" },
-  emerald: { badge: "bg-emerald-400/10 text-emerald-400 border-emerald-400/20", icon: "text-emerald-400 bg-emerald-400/10", border: "border-emerald-500/20", glow: "hover:shadow-[0_0_30px_rgba(52,211,153,0.1)]" },
-  orange:  { badge: "bg-orange-400/10 text-orange-400 border-orange-400/20", icon: "text-orange-400 bg-orange-400/10", border: "border-orange-500/20", glow: "hover:shadow-[0_0_30px_rgba(251,146,60,0.1)]" },
-};
-
 export default function ServicesPage() {
   return (
-    <div className="min-h-screen bg-[#0F0F14]">
+    <div className="min-h-screen bg-[#080808]">
       <Navbar />
 
-      {/* Header */}
-      <section className="pt-32 pb-16 px-4 sm:px-6 lg:px-8 text-center hero-bg">
-        <div className="max-w-3xl mx-auto">
-          <p className="text-sky-400 text-sm font-semibold uppercase tracking-widest mb-3">Our Services</p>
-          <h1 className="text-4xl sm:text-5xl font-black text-white mb-4">
-            Expert Care,{" "}
-            <span className="gradient-text">Every Session</span>
+      {/* Hero */}
+      <section className="relative pt-36 pb-20 px-5 sm:px-8 overflow-hidden">
+        <div className="absolute inset-0">
+          <div className="absolute top-1/3 left-1/3 w-[500px] h-[300px] bg-[#FF3B3B]/4 blur-[100px] rounded-full" />
+          <div className="absolute top-1/4 right-1/4 w-[400px] h-[200px] bg-[#FFB800]/4 blur-[80px] rounded-full" />
+        </div>
+        <div className="relative max-w-4xl mx-auto text-center">
+          <div className="flex items-center justify-center gap-3 mb-5">
+            <div className="turf-bar" />
+            <p className="label-athletic text-white/30 tracking-[0.25em]">Six Disciplines</p>
+            <div className="turf-bar" />
+          </div>
+          <h1 className="text-[clamp(2.5rem,7vw,5rem)] font-black text-white tracking-tighter leading-[0.9] mb-5">
+            WORLD-CLASS<br /><span className="gradient-text">SERVICES</span>
           </h1>
-          <p className="text-slate-400 text-lg leading-relaxed">
-            Six specialised disciplines under one roof, delivered by certified professionals using evidence-based protocols.
+          <p className="text-white/30 text-lg max-w-xl mx-auto leading-relaxed">
+            Six specialised disciplines under one roof, delivered by certified professionals using evidence-based clinical protocols.
           </p>
         </div>
       </section>
 
       {/* Services Grid */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <section className="pb-20 px-5 sm:px-8">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {services.map((svc) => {
             const Icon = svc.icon;
-            const c = colorMap[svc.color];
             return (
-              <div key={svc.title} className={`relative rounded-2xl border border-[#1E1E2A] bg-[#16161E] p-6 card-hover transition-all ${c.glow} ${svc.popular ? "ring-1 ring-sky-500/30" : ""}`}>
+              <div key={svc.title} className={`relative premium-card rounded-lg overflow-hidden group ${svc.popular ? "ring-1 ring-[#00D4FF]/20" : ""}`}>
                 {svc.popular && (
-                  <span className="absolute -top-3 left-5 px-3 py-0.5 rounded-full text-[10px] font-bold bg-gradient-to-r from-sky-500 to-blue-600 text-white">
-                    Most Popular
-                  </span>
+                  <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#00D4FF]/60 to-transparent" />
                 )}
 
-                <div className={`w-11 h-11 rounded-xl flex items-center justify-center mb-4 ${c.icon}`}>
-                  <Icon className="w-5 h-5" />
-                </div>
+                {/* Top accent bar */}
+                <div className={`h-0.5 w-full ${svc.bar} opacity-50`} />
 
-                <div className="mb-3">
-                  <h3 className="text-lg font-bold text-white">{svc.title}</h3>
-                  <p className="text-xs text-slate-500">{svc.subtitle}</p>
-                </div>
-
-                <p className="text-slate-400 text-sm leading-relaxed mb-4">{svc.desc}</p>
-
-                <div className="flex flex-wrap gap-1.5 mb-5">
-                  {svc.tags.map((tag) => (
-                    <span key={tag} className={`text-[10px] font-medium px-2 py-0.5 rounded-full border ${c.badge}`}>
-                      {tag}
+                <div className="p-7">
+                  {svc.popular && (
+                    <span className="inline-flex items-center text-[0.6rem] font-black uppercase tracking-[0.12em] text-[#00D4FF] bg-[#00D4FF]/8 border border-[#00D4FF]/15 px-2.5 py-1 rounded mb-4">
+                      Most Popular
                     </span>
-                  ))}
-                </div>
+                  )}
 
-                <div className="flex items-center justify-between pt-4 border-t border-[#1E1E2A]">
-                  <div className="flex items-center gap-4 text-xs text-slate-500">
-                    <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{svc.duration}</span>
-                    <span className="font-semibold text-white text-sm">{svc.price}<span className="text-slate-500 font-normal">/session</span></span>
+                  <div className="flex items-start justify-between mb-6">
+                    <div className="w-11 h-11 rounded flex items-center justify-center" style={{ background: `${svc.accent}10`, border: `1px solid ${svc.accent}20` }}>
+                      <Icon className="w-5 h-5" style={{ color: svc.accent }} />
+                    </div>
+                    <ChevronRight className="w-4 h-4 text-white/10 group-hover:text-white/30 transition-colors" />
                   </div>
-                  <Link href="/booking" className="btn-primary text-xs py-2 px-4">
-                    Book <ArrowRight className="w-3 h-3" />
-                  </Link>
+
+                  <p className="label-athletic mb-1" style={{ color: svc.accent }}>{svc.tag}</p>
+                  <h3 className="text-white font-black text-[1rem] mb-3 leading-tight">{svc.title}</h3>
+                  <p className="text-white/30 text-[0.78rem] leading-relaxed mb-5">{svc.desc}</p>
+
+                  <div className="flex flex-wrap gap-1.5 mb-6">
+                    {svc.tags.map((tag) => (
+                      <span key={tag} className="text-[0.6rem] font-bold uppercase tracking-wider px-2 py-0.5 rounded border border-[#1A1A1A] text-white/25">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center justify-between pt-5 border-t border-[#141414]">
+                    <div>
+                      <p className="text-white font-black text-[1.1rem] leading-none">{svc.price}</p>
+                      <p className="text-white/20 text-[0.65rem] mt-0.5 flex items-center gap-1">
+                        <Clock className="w-2.5 h-2.5" /> {svc.duration}
+                      </p>
+                    </div>
+                    <Link href="/booking" className="btn-neon py-2 px-4 text-[0.68rem]">
+                      Book <ArrowRight className="w-3 h-3" />
+                    </Link>
+                  </div>
                 </div>
               </div>
             );
@@ -151,22 +141,19 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Why Choose Us */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-[#16161E]">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-white mb-3">Why Our Members Trust Us</h2>
-          <p className="text-slate-500 mb-10">A commitment to evidence-based, outcome-driven healthcare.</p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+      {/* Trust bar */}
+      <section className="py-16 px-5 sm:px-8 border-t border-[#0F0F0F] bg-[#0A0A0A]">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-[#141414] rounded-lg overflow-hidden">
             {[
-              { icon: CheckCircle2, label: "NABH Certified", sub: "Nationally accredited" },
-              { icon: Users, label: "45+ Specialists", sub: "In 6 disciplines" },
-              { icon: Star, label: "4.9 / 5 Rating", sub: "From 2,400+ reviews" },
-              { icon: Clock, label: "6 AM – 10 PM", sub: "7 days a week" },
-            ].map(({ icon: Icon, label, sub }) => (
-              <div key={label} className="p-4 rounded-xl border border-[#1E1E2A] bg-[#0F0F14]">
-                <Icon className="w-6 h-6 text-sky-400 mx-auto mb-2" />
-                <p className="text-white text-sm font-semibold">{label}</p>
-                <p className="text-slate-500 text-xs mt-0.5">{sub}</p>
+              { label: "NABH Certified", sub: "Nationally accredited" },
+              { label: "45+ Specialists", sub: "Across 6 disciplines" },
+              { label: "4.9 / 5 Rating",  sub: "2,400+ reviews" },
+              { label: "6 AM – 10 PM",   sub: "7 days a week" },
+            ].map(({ label, sub }) => (
+              <div key={label} className="bg-[#0A0A0A] py-8 px-5 text-center">
+                <p className="text-white font-black text-sm tracking-tight mb-1">{label}</p>
+                <p className="text-white/25 text-[0.68rem] uppercase tracking-wider">{sub}</p>
               </div>
             ))}
           </div>

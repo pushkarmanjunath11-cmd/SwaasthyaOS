@@ -1,109 +1,96 @@
 "use client";
 
 import { useState } from "react";
-import { Clock, User, CheckCircle2, XCircle, Calendar, ChevronLeft, ChevronRight, Phone, Mail } from "lucide-react";
+import { CheckCircle2, XCircle, Calendar, ChevronLeft, ChevronRight, Phone, Mail } from "lucide-react";
 import { cn, getInitials } from "@/lib/utils";
 import Badge from "@/components/ui/Badge";
 
 const STAFF = [
-  { id:"s1", name:"Dr. Anika Sharma", role:"Physiotherapist", email:"anika@swaasthya.com", phone:"9876540001", specialization:["Ortho Physio","Sports Rehab","Manual Therapy"], color:"sky", active:true },
-  { id:"s2", name:"Coach Vikram Singh", role:"Personal Trainer", email:"vikram@swaasthya.com", phone:"9876540002", specialization:["Strength","Conditioning","HIIT"], color:"amber", active:true },
-  { id:"s3", name:"Priya Nair", role:"Yoga Therapist", email:"priya@swaasthya.com", phone:"9876540003", specialization:["Hatha Yoga","Therapeutic Yoga","Pranayama"], color:"violet", active:true },
-  { id:"s4", name:"Dr. Meera Joshi", role:"Physiotherapist", email:"meera@swaasthya.com", phone:"9876540004", specialization:["Neuro Physio","Pelvic Floor","Electrotherapy"], color:"rose", active:true },
-  { id:"s5", name:"Arjun Patel", role:"Sports Therapist", email:"arjun@swaasthya.com", phone:"9876540005", specialization:["Sports Massage","Cupping","Recovery"], color:"emerald", active:true },
-  { id:"s6", name:"Rahul Verma", role:"Wellness Coach", email:"rahul@swaasthya.com", phone:"9876540006", specialization:["Mindfulness","CBT Coaching","Stress Mgmt"], color:"blue", active:false },
+  { id:"s1", name:"Dr. Anika Sharma",  role:"Physiotherapist",  email:"anika@swaasthya.com",  phone:"9876540001", specialization:["Ortho Physio","Sports Rehab","Manual Therapy"], accent:"#00D4FF", dot:"bg-[#00D4FF]", active:true },
+  { id:"s2", name:"Coach Vikram",       role:"Personal Trainer",  email:"vikram@swaasthya.com", phone:"9876540002", specialization:["Strength","Conditioning","HIIT"],              accent:"#FFB800", dot:"bg-[#FFB800]", active:true },
+  { id:"s3", name:"Priya Nair",         role:"Yoga Therapist",    email:"priya@swaasthya.com",  phone:"9876540003", specialization:["Hatha Yoga","Therapeutic","Pranayama"],        accent:"#A78BFA", dot:"bg-[#A78BFA]", active:true },
+  { id:"s4", name:"Dr. Meera Joshi",   role:"Physiotherapist",  email:"meera@swaasthya.com",  phone:"9876540004", specialization:["Neuro Physio","Pelvic Floor","Electrotherapy"], accent:"#FF3B3B", dot:"bg-[#FF3B3B]", active:true },
+  { id:"s5", name:"Arjun Patel",        role:"Sports Therapist",  email:"arjun@swaasthya.com",  phone:"9876540005", specialization:["Sports Massage","Cupping","Recovery"],         accent:"#39D353", dot:"bg-[#39D353]", active:true },
+  { id:"s6", name:"Rahul Verma",        role:"Wellness Coach",    email:"rahul@swaasthya.com",  phone:"9876540006", specialization:["Mindfulness","CBT","Stress Mgmt"],             accent:"#888888", dot:"bg-[#888]",    active:false },
 ];
 
-const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
-const HOURS = ["06:00","07:00","08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00"];
+const DAYS  = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const HOURS = ["06:00","07:00","08:00","09:00","10:00","11:00","12:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00"];
 
-type Slot = { staffId: string; hour: string; day: string; booked: boolean; label?: string };
-
-const SCHEDULE: Slot[] = [
-  { staffId:"s1", day:"Mon", hour:"09:00", booked:true, label:"Priya M." },
-  { staffId:"s1", day:"Mon", hour:"10:00", booked:true, label:"Rohan K." },
-  { staffId:"s1", day:"Mon", hour:"11:00", booked:false },
-  { staffId:"s1", day:"Tue", hour:"09:00", booked:true, label:"Amit V." },
-  { staffId:"s2", day:"Mon", hour:"07:00", booked:true, label:"Karan J." },
-  { staffId:"s2", day:"Mon", hour:"08:00", booked:false },
-  { staffId:"s2", day:"Wed", hour:"18:00", booked:true, label:"Deepika R." },
-  { staffId:"s3", day:"Mon", hour:"11:00", booked:true, label:"Ananya S." },
-  { staffId:"s3", day:"Tue", hour:"10:00", booked:true, label:"Sunita P." },
-  { staffId:"s4", day:"Tue", hour:"08:00", booked:true, label:"Rajiv N." },
-  { staffId:"s4", day:"Thu", hour:"15:00", booked:true, label:"Priya M." },
-  { staffId:"s5", day:"Mon", hour:"14:00", booked:true, label:"Karan J." },
-  { staffId:"s5", day:"Fri", hour:"16:00", booked:true, label:"Rohan K." },
+const SCHEDULE: { staffId:string; day:string; hour:string; booked:boolean; label?:string }[] = [
+  { staffId:"s1", day:"Mon", hour:"09:00", booked:true,  label:"Priya M." },
+  { staffId:"s1", day:"Mon", hour:"10:00", booked:true,  label:"Rohan K." },
+  { staffId:"s1", day:"Tue", hour:"09:00", booked:true,  label:"Amit V." },
+  { staffId:"s1", day:"Thu", hour:"15:00", booked:true,  label:"Deepika R." },
+  { staffId:"s2", day:"Mon", hour:"07:00", booked:true,  label:"Karan J." },
+  { staffId:"s2", day:"Wed", hour:"18:00", booked:true,  label:"Deepika R." },
+  { staffId:"s2", day:"Fri", hour:"08:00", booked:false },
+  { staffId:"s3", day:"Mon", hour:"11:00", booked:true,  label:"Ananya S." },
+  { staffId:"s3", day:"Tue", hour:"10:00", booked:true,  label:"Sunita P." },
+  { staffId:"s4", day:"Tue", hour:"08:00", booked:true,  label:"Rajiv N." },
+  { staffId:"s4", day:"Thu", hour:"14:00", booked:true,  label:"Priya M." },
+  { staffId:"s5", day:"Mon", hour:"14:00", booked:true,  label:"Karan J." },
+  { staffId:"s5", day:"Fri", hour:"16:00", booked:true,  label:"Rohan K." },
 ];
-
-const colorClass: Record<string, { badge: string; bg: string; dot: string }> = {
-  sky:     { badge: "blue",   bg: "bg-sky-500/20 border-sky-500/30",     dot: "bg-sky-400" },
-  amber:   { badge: "amber",  bg: "bg-amber-500/20 border-amber-500/30", dot: "bg-amber-400" },
-  violet:  { badge: "purple", bg: "bg-violet-500/20 border-violet-500/30", dot: "bg-violet-400" },
-  rose:    { badge: "red",    bg: "bg-rose-500/20 border-rose-500/30",   dot: "bg-rose-400" },
-  emerald: { badge: "green",  bg: "bg-emerald-500/20 border-emerald-500/30", dot: "bg-emerald-400" },
-  blue:    { badge: "blue",   bg: "bg-blue-500/20 border-blue-500/30",   dot: "bg-blue-400" },
-};
 
 export default function StaffPage() {
-  const [selectedStaff, setSelectedStaff] = useState<typeof STAFF[0] | null>(null);
+  const [selected, setSelected] = useState<typeof STAFF[0] | null>(null);
   const [weekOffset, setWeekOffset] = useState(0);
 
-  const activeStaff = selectedStaff ? [selectedStaff] : STAFF.filter((s) => s.active);
-
-  const getSlot = (staffId: string, day: string, hour: string) =>
-    SCHEDULE.find((s) => s.staffId === staffId && s.day === day && s.hour === hour);
+  const activeStaff = selected ? [selected] : STAFF.filter((s) => s.active);
+  const getSlot = (sid: string, day: string, hour: string) =>
+    SCHEDULE.find((s) => s.staffId === sid && s.day === day && s.hour === hour);
 
   return (
     <div className="space-y-5 max-w-7xl">
-      {/* Staff cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+
+      {/* Staff roster */}
+      <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
         {STAFF.map((s) => {
-          const c = colorClass[s.color];
-          const isSelected = selectedStaff?.id === s.id;
+          const isSel = selected?.id === s.id;
           return (
-            <button
-              key={s.id}
-              onClick={() => setSelectedStaff(isSelected ? null : s)}
+            <button key={s.id} onClick={() => setSelected(isSel ? null : s)}
               className={cn(
-                "rounded-xl border p-3 text-center card-hover transition-all",
-                isSelected ? `${c.bg} border-current` : "bg-[#16161E] border-[#1E1E2A] hover:border-[#2A2A38]",
-                !s.active && "opacity-50"
+                "premium-card rounded-lg p-3.5 text-center transition-all",
+                isSel ? "border-opacity-40" : "",
+                !s.active && "opacity-35"
               )}
-            >
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-slate-700 to-slate-600 flex items-center justify-center text-sm font-bold text-white mx-auto mb-2 relative">
+              style={isSel ? { borderColor: `${s.accent}30`, boxShadow: `0 0 20px ${s.accent}10` } : {}}>
+              <div className="relative w-10 h-10 rounded bg-[#141414] border border-[#1A1A1A] flex items-center justify-center text-[0.72rem] font-black text-white/30 mx-auto mb-2">
                 {getInitials(s.name)}
-                <span className={cn("absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-[#16161E]", s.active ? "bg-emerald-400" : "bg-slate-600")} />
+                <span className={cn("absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-[#111]", s.active ? s.dot : "bg-[#333]")}
+                  style={s.active ? { boxShadow: `0 0 6px ${s.accent}80` } : {}} />
               </div>
-              <p className="text-white text-[11px] font-semibold leading-tight truncate">{s.name.split(" ")[0]}</p>
-              <p className="text-slate-500 text-[9px] truncate">{s.role}</p>
+              <p className="text-white text-[0.65rem] font-black truncate">{s.name.split(" ")[0]}</p>
+              <p className="text-white/20 text-[0.58rem] truncate">{s.role}</p>
             </button>
           );
         })}
       </div>
 
       {/* Selected staff profile */}
-      {selectedStaff && (
-        <div className="rounded-xl border border-[#1E1E2A] bg-[#16161E] p-5 flex flex-col sm:flex-row items-start gap-4 animate-fade-in">
-          <div className="w-14 h-14 rounded-full bg-gradient-to-br from-sky-500/20 to-blue-600/20 flex items-center justify-center text-lg font-bold text-sky-400 shrink-0">
-            {getInitials(selectedStaff.name)}
+      {selected && (
+        <div className="premium-card rounded-lg p-5 flex flex-col sm:flex-row items-start gap-4 animate-fade-in">
+          <div className="w-12 h-12 rounded bg-[#141414] border border-[#1A1A1A] flex items-center justify-center text-base font-black text-white/30 shrink-0">
+            {getInitials(selected.name)}
           </div>
           <div className="flex-1">
-            <div className="flex items-start justify-between gap-2">
+            <div className="flex items-start justify-between gap-2 mb-2">
               <div>
-                <h3 className="text-white font-bold">{selectedStaff.name}</h3>
-                <p className="text-slate-400 text-xs">{selectedStaff.role}</p>
+                <h3 className="text-white font-black text-sm">{selected.name}</h3>
+                <p className="text-white/30 text-[0.72rem]">{selected.role}</p>
               </div>
-              <Badge variant={selectedStaff.active ? "green" : "slate"}>
-                {selectedStaff.active ? "Active" : "On Leave"}
+              <Badge variant={selected.active ? "green" : "slate"}>
+                {selected.active ? "Active" : "On Leave"}
               </Badge>
             </div>
-            <div className="flex flex-wrap gap-3 mt-2 text-xs text-slate-500">
-              <span className="flex items-center gap-1"><Mail className="w-3 h-3" />{selectedStaff.email}</span>
-              <span className="flex items-center gap-1"><Phone className="w-3 h-3" />{selectedStaff.phone}</span>
+            <div className="flex flex-wrap gap-3 mb-3">
+              <span className="flex items-center gap-1 text-[0.68rem] text-white/25"><Mail className="w-2.5 h-2.5" />{selected.email}</span>
+              <span className="flex items-center gap-1 text-[0.68rem] text-white/25"><Phone className="w-2.5 h-2.5" />{selected.phone}</span>
             </div>
-            <div className="flex flex-wrap gap-1.5 mt-3">
-              {selectedStaff.specialization.map((sp) => (
-                <span key={sp} className="text-[10px] px-2 py-0.5 rounded-full bg-[#1E1E2A] text-slate-400 border border-[#2A2A38]">{sp}</span>
+            <div className="flex flex-wrap gap-1.5">
+              {selected.specialization.map((sp) => (
+                <span key={sp} className="text-[0.6rem] px-2 py-0.5 rounded border border-[#1A1A1A] text-white/25 font-semibold uppercase tracking-wider">{sp}</span>
               ))}
             </div>
           </div>
@@ -111,19 +98,21 @@ export default function StaffPage() {
       )}
 
       {/* Schedule grid */}
-      <div className="rounded-xl border border-[#1E1E2A] bg-[#16161E] overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-3 border-b border-[#1E1E2A]">
-          <h3 className="text-sm font-bold text-white flex items-center gap-2">
-            <Calendar className="w-4 h-4 text-sky-400" />
-            {selectedStaff ? `${selectedStaff.name.split(" ")[0]}'s Schedule` : "Team Schedule"} — Week {weekOffset === 0 ? "(Current)" : `${weekOffset > 0 ? "+" : ""}${weekOffset}`}
-          </h3>
-          <div className="flex items-center gap-2">
-            <button onClick={() => setWeekOffset((w) => w - 1)} className="p-1.5 rounded-lg hover:bg-[#1E1E2A] text-slate-400 hover:text-white transition-colors">
-              <ChevronLeft className="w-4 h-4" />
+      <div className="premium-card rounded-lg overflow-hidden">
+        <div className="h-px bg-gradient-to-r from-transparent via-[#00D4FF]/15 to-transparent" />
+        <div className="flex items-center justify-between px-5 py-3 border-b border-[#0F0F0F]">
+          <p className="label-athletic text-white/25 flex items-center gap-2">
+            <Calendar className="w-3 h-3 text-[#00D4FF]" />
+            {selected ? `${selected.name.split(" ").slice(0,2).join(" ")} · Schedule` : "Team Schedule"}
+            {weekOffset === 0 ? " · Current Week" : ` · Week ${weekOffset > 0 ? "+" : ""}${weekOffset}`}
+          </p>
+          <div className="flex items-center gap-1.5">
+            <button onClick={() => setWeekOffset(w => w - 1)} className="p-1.5 rounded hover:bg-[#111] text-white/25 hover:text-white/60 transition-colors">
+              <ChevronLeft className="w-3.5 h-3.5" />
             </button>
-            <button onClick={() => setWeekOffset(0)} className="text-[10px] text-sky-400 hover:text-sky-300 px-2">Today</button>
-            <button onClick={() => setWeekOffset((w) => w + 1)} className="p-1.5 rounded-lg hover:bg-[#1E1E2A] text-slate-400 hover:text-white transition-colors">
-              <ChevronRight className="w-4 h-4" />
+            <button onClick={() => setWeekOffset(0)} className="text-[0.62rem] font-bold uppercase tracking-wider text-[#00D4FF]/60 hover:text-[#00D4FF] px-1.5 transition-colors">Today</button>
+            <button onClick={() => setWeekOffset(w => w + 1)} className="p-1.5 rounded hover:bg-[#111] text-white/25 hover:text-white/60 transition-colors">
+              <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
@@ -131,41 +120,39 @@ export default function StaffPage() {
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-[#1E1E2A]">
-                <th className="text-left text-[10px] font-semibold text-slate-600 uppercase tracking-wider px-4 py-3 w-20">Time</th>
+              <tr className="border-b border-[#0F0F0F]">
+                <th className="label-athletic text-white/15 px-4 py-2.5 text-left w-16">Time</th>
                 {DAYS.map((d) => (
-                  <th key={d} className="text-center text-[10px] font-semibold text-slate-500 uppercase tracking-wider px-2 py-3 min-w-[100px]">{d}</th>
+                  <th key={d} className="label-athletic text-white/15 px-2 py-2.5 text-center min-w-[90px]">{d}</th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1E1E2A]/50">
+            <tbody className="divide-y divide-[#0A0A0A]">
               {HOURS.map((hour) => (
                 <tr key={hour} className="hover:bg-white/1 transition-colors">
-                  <td className="px-4 py-1.5 text-[10px] text-slate-600 font-medium">{hour}</td>
+                  <td className="px-4 py-1.5 text-[0.62rem] text-white/20 font-mono">{hour}</td>
                   {DAYS.map((day) => {
-                    const cells = activeStaff
-                      .map((s) => ({ staff: s, slot: getSlot(s.id, day, hour) }))
-                      .filter(({ slot }) => slot);
-
+                    const cells = activeStaff.map((s) => ({ staff: s, slot: getSlot(s.id, day, hour) })).filter(({slot}) => slot);
                     return (
-                      <td key={day} className="px-1 py-1.5">
-                        {cells.map(({ staff, slot }) => {
-                          const c = colorClass[staff.color];
-                          return (
-                            <div key={staff.id} className={cn("rounded text-[9px] px-1.5 py-1 border mb-0.5 cursor-pointer hover:opacity-90", c.bg)}>
-                              <div className="flex items-center gap-1">
-                                {slot!.booked ? (
-                                  <CheckCircle2 className="w-2.5 h-2.5 text-current shrink-0" />
-                                ) : (
-                                  <XCircle className="w-2.5 h-2.5 text-slate-600 shrink-0" />
-                                )}
-                                <span className={slot!.booked ? "text-current font-medium" : "text-slate-600"}>
-                                  {slot!.booked ? slot!.label ?? "Booked" : "Free"}
-                                </span>
-                              </div>
+                      <td key={day} className="px-1 py-1">
+                        {cells.map(({ staff, slot }) => (
+                          <div key={staff.id}
+                            className="rounded text-[0.58rem] px-1.5 py-1 mb-0.5 cursor-pointer transition-opacity hover:opacity-80"
+                            style={{
+                              background: slot!.booked ? `${staff.accent}12` : "transparent",
+                              border: `1px solid ${slot!.booked ? staff.accent + "25" : "#141414"}`,
+                            }}>
+                            <div className="flex items-center gap-1">
+                              {slot!.booked
+                                ? <CheckCircle2 className="w-2.5 h-2.5 shrink-0" style={{ color: staff.accent }} />
+                                : <XCircle className="w-2.5 h-2.5 text-white/10 shrink-0" />
+                              }
+                              <span style={{ color: slot!.booked ? staff.accent : "rgba(255,255,255,0.15)" }} className="font-bold">
+                                {slot!.booked ? slot!.label ?? "Booked" : "Free"}
+                              </span>
                             </div>
-                          );
-                        })}
+                          </div>
+                        ))}
                       </td>
                     );
                   })}
@@ -176,16 +163,13 @@ export default function StaffPage() {
         </div>
 
         {/* Legend */}
-        <div className="flex flex-wrap items-center gap-4 px-5 py-3 border-t border-[#1E1E2A]">
-          {activeStaff.map((s) => {
-            const c = colorClass[s.color];
-            return (
-              <div key={s.id} className="flex items-center gap-1.5 text-[10px] text-slate-500">
-                <span className={cn("w-2 h-2 rounded-full", c.dot)} />
-                {s.name.split(" ").slice(0,2).join(" ")}
-              </div>
-            );
-          })}
+        <div className="flex flex-wrap items-center gap-4 px-5 py-3 border-t border-[#0F0F0F]">
+          {activeStaff.map((s) => (
+            <div key={s.id} className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full" style={{ background: s.accent, boxShadow: `0 0 6px ${s.accent}70` }} />
+              <span className="text-[0.62rem] font-semibold text-white/25">{s.name.split(" ").slice(0,2).join(" ")}</span>
+            </div>
+          ))}
         </div>
       </div>
     </div>

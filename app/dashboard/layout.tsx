@@ -5,12 +5,12 @@ import { Bell, Search } from "lucide-react";
 import { usePathname } from "next/navigation";
 
 const titles: Record<string, string> = {
-  "/dashboard": "Overview",
-  "/dashboard/bookings": "Bookings",
-  "/dashboard/customers": "Customers",
-  "/dashboard/staff": "Staff Schedule",
-  "/dashboard/analytics": "Analytics",
-  "/dashboard/ai": "AI Assistant",
+  "/dashboard":            "Overview",
+  "/dashboard/bookings":   "Bookings",
+  "/dashboard/customers":  "Members",
+  "/dashboard/staff":      "Staff Schedule",
+  "/dashboard/analytics":  "Analytics",
+  "/dashboard/ai":         "AI Assistant",
 };
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -18,34 +18,32 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const title = titles[pathname] ?? "Dashboard";
 
   return (
-    <div className="flex h-screen bg-[#0F0F14] overflow-hidden">
+    <div className="flex h-screen bg-[#080808] overflow-hidden">
       <Sidebar />
 
-      {/* Main content — offset for sidebar */}
-      <div className="flex-1 flex flex-col min-w-0 pl-16 md:pl-60 transition-all duration-300">
+      <div className="flex-1 flex flex-col min-w-0 pl-[56px] md:pl-[220px] transition-all duration-300">
         {/* Top bar */}
-        <header className="h-14 flex items-center justify-between px-5 border-b border-[#1E1E2A] bg-[#0F0F14] shrink-0">
-          <h1 className="text-base font-bold text-white">{title}</h1>
+        <header className="h-[60px] flex items-center justify-between px-5 border-b border-[#141414] bg-[#080808] shrink-0">
           <div className="flex items-center gap-3">
-            <div className="hidden sm:flex items-center gap-2 bg-[#16161E] border border-[#1E1E2A] rounded-lg px-3 py-1.5">
-              <Search className="w-3.5 h-3.5 text-slate-500" />
-              <input
-                placeholder="Search…"
-                className="bg-transparent text-xs text-white placeholder-slate-600 outline-none w-36"
-              />
+            <div className="w-px h-5 bg-[#00D4FF]/40" />
+            <h1 className="text-[0.78rem] font-black uppercase tracking-[0.15em] text-white">{title}</h1>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="hidden sm:flex items-center gap-2 bg-[#0D0D0D] border border-[#141414] rounded px-3 py-1.5">
+              <Search className="w-3 h-3 text-white/20" />
+              <input placeholder="Search…" className="bg-transparent text-[0.72rem] text-white placeholder-white/15 outline-none w-32" />
             </div>
-            <button className="relative p-2 rounded-lg hover:bg-[#1E1E2A] transition-colors">
-              <Bell className="w-4 h-4 text-slate-400" />
-              <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-sky-500" />
+            <button className="relative p-2 rounded hover:bg-[#111] transition-colors group">
+              <Bell className="w-3.5 h-3.5 text-white/25 group-hover:text-white/50 transition-colors" />
+              <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[#00D4FF] shadow-[0_0_6px_rgba(0,212,255,0.8)]" />
             </button>
-            <div className="w-7 h-7 rounded-full bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-xs font-bold text-white">
+            <div className="w-7 h-7 rounded bg-[#00D4FF]/10 border border-[#00D4FF]/20 flex items-center justify-center text-[0.6rem] font-black text-[#00D4FF]">
               OS
             </div>
           </div>
         </header>
 
-        {/* Page content */}
-        <main className="flex-1 overflow-y-auto p-5">
+        <main className="flex-1 overflow-y-auto p-5 dashboard-bg">
           {children}
         </main>
       </div>

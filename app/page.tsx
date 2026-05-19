@@ -2,138 +2,172 @@ import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import {
-  Activity, ArrowRight, Star, Users, Calendar, TrendingUp,
-  Zap, Shield, Clock, ChevronRight, Dumbbell, Brain, Heart,
-  Sparkles, CheckCircle2,
+  ArrowRight, Heart, Dumbbell, Brain, Activity,
+  Zap, Shield, Users, TrendingUp, ChevronRight,
+  CheckCircle2, Clock, Star,
 } from "lucide-react";
 
 const stats = [
-  { value: "2,400+", label: "Active Members" },
-  { value: "98%", label: "Satisfaction Rate" },
-  { value: "45+", label: "Expert Staff" },
-  { value: "12k+", label: "Sessions/Month" },
+  { value: "2,400+", label: "Elite Members" },
+  { value: "98%",    label: "Recovery Rate" },
+  { value: "45+",    label: "Specialists" },
+  { value: "12K",    label: "Sessions / Month" },
 ];
 
-const services = [
+const disciplines = [
   {
     icon: Heart,
-    title: "Physiotherapy",
-    desc: "Advanced rehabilitation and pain management with certified physiotherapists.",
-    color: "from-rose-500/20 to-pink-600/20 border-rose-500/20",
-    iconColor: "text-rose-400",
+    tag:  "Physiotherapy",
+    title: "Clinical Recovery",
+    desc:  "Evidence-based rehabilitation from India's top physiotherapists — ACL recovery, sports injuries, chronic pain.",
+    accent: "#FF3B3B",
+    bar: "bg-[#FF3B3B]",
   },
   {
     icon: Dumbbell,
-    title: "Personal Training",
-    desc: "One-on-one sessions tailored to your fitness goals and body type.",
-    color: "from-amber-500/20 to-orange-600/20 border-amber-500/20",
-    iconColor: "text-amber-400",
-  },
-  {
-    icon: Brain,
-    title: "Mental Wellness",
-    desc: "Mindfulness, meditation, and stress recovery programs for holistic health.",
-    color: "from-violet-500/20 to-purple-600/20 border-violet-500/20",
-    iconColor: "text-violet-400",
+    tag:  "Performance",
+    title: "Strength & Conditioning",
+    desc:  "Elite 1-on-1 programming from certified coaches — strength, power, body composition.",
+    accent: "#FFB800",
+    bar: "bg-[#FFB800]",
   },
   {
     icon: Activity,
-    title: "Sports Recovery",
-    desc: "Cutting-edge sports massage and recovery protocols for athletes.",
-    color: "from-sky-500/20 to-blue-600/20 border-sky-500/20",
-    iconColor: "text-sky-400",
+    tag:  "Recovery",
+    title: "Sports Recovery Lab",
+    desc:  "Cupping, TENS, sports massage, and advanced modalities to keep athletes competing at peak.",
+    accent: "#00D4FF",
+    bar: "bg-[#00D4FF]",
+  },
+  {
+    icon: Brain,
+    tag:  "Wellness",
+    title: "Mind & Body Balance",
+    desc:  "Guided mindfulness, breathwork, and stress-management coaching for whole-body wellness.",
+    accent: "#A78BFA",
+    bar: "bg-[#A78BFA]",
   },
 ];
 
 const features = [
-  { icon: Zap, title: "AI-Powered Scheduling", desc: "Smart booking that learns your preferences and optimizes your schedule." },
-  { icon: Shield, title: "Progress Tracking", desc: "Comprehensive dashboards tracking every metric of your health journey." },
-  { icon: Clock, title: "24/7 Support", desc: "Round-the-clock assistance via our AI assistant and dedicated staff." },
-  { icon: Sparkles, title: "Personalized Plans", desc: "Adaptive programs that evolve as you improve and reach new milestones." },
+  { icon: Zap,       title: "AI Scheduling",      desc: "Intelligent booking that learns your patterns and maximises specialist availability." },
+  { icon: Shield,    title: "Progress Analytics",  desc: "Real-time dashboards tracking every metric of your recovery and performance journey." },
+  { icon: Clock,     title: "6 AM – 10 PM",        desc: "Extended hours across all 7 days with dedicated evening and early-morning slots." },
+  { icon: TrendingUp, title: "Adaptive Programs",  desc: "Programs that evolve weekly based on your biometrics and progress data." },
 ];
 
 const testimonials = [
-  { name: "Priya Mehta", role: "Marathon Runner", rating: 5, text: "The physiotherapy team helped me recover from my knee injury in record time. Back to running marathons!" },
-  { name: "Rohan Sharma", role: "Software Engineer", rating: 5, text: "The online booking is seamless. I book my sessions during lunch and the AI reminders keep me accountable." },
-  { name: "Dr. Ananya Singh", role: "Medical Professional", rating: 5, text: "As a doctor myself, I'm impressed by the clinical standards and personalized care approach here." },
+  { name: "Priya Mehta",     role: "Marathon Runner",        rating: 5, text: "Recovered from ACL surgery in record time. Back to racing marathons within 6 months — the physio team here is extraordinary." },
+  { name: "Rohan Kapoor",    role: "Software Engineer",      rating: 5, text: "Booked my first session in 2 minutes from my phone. The AI reminders and progress dashboard keep me accountable every week." },
+  { name: "Dr. Ananya Singh", role: "Medical Professional",  rating: 5, text: "As a doctor, I'm genuinely impressed by the clinical rigor and personalised approach. This is how wellness should work." },
 ];
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#0F0F14]">
+    <div className="min-h-screen bg-[#080808]">
       <Navbar />
 
-      {/* Hero */}
-      <section className="hero-bg pt-32 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute -top-40 -right-40 w-80 h-80 rounded-full bg-sky-500/5 blur-3xl" />
-          <div className="absolute top-1/2 -left-40 w-96 h-96 rounded-full bg-blue-600/5 blur-3xl" />
+      {/* ── HERO ──────────────────────────────────────────── */}
+      <section className="relative min-h-screen flex flex-col justify-center overflow-hidden">
+        {/* Atmospheric background */}
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-[#080808]" />
+          {/* Turf-inspired floor gradient at bottom */}
+          <div className="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-t from-[#39D353]/4 to-transparent" />
+          {/* Neon blue spotlight */}
+          <div className="absolute top-1/4 left-1/4 w-[600px] h-[400px] rounded-full bg-[#00D4FF]/5 blur-[120px]" />
+          {/* Gold spotlight */}
+          <div className="absolute top-1/3 right-1/4 w-[400px] h-[300px] rounded-full bg-[#FFB800]/4 blur-[100px]" />
+          {/* Grid overlay */}
+          <div className="absolute inset-0 opacity-[0.025]" style={{
+            backgroundImage: "linear-gradient(rgba(0,212,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(0,212,255,0.5) 1px, transparent 1px)",
+            backgroundSize: "80px 80px"
+          }} />
         </div>
 
-        <div className="max-w-5xl mx-auto text-center relative">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-medium mb-8">
-            <Sparkles className="w-3.5 h-3.5" />
-            AI-Powered Fitness & Physiotherapy Platform
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-32 pb-20">
+          {/* Eyebrow */}
+          <div className="flex items-center gap-3 mb-8">
+            <div className="turf-bar" />
+            <p className="label-athletic text-[#39D353]/70 tracking-[0.25em]">
+              India's Premier Fitness OS — Est. 2024
+            </p>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight mb-6">
-            Your Health Journey,{" "}
-            <span className="gradient-text">Intelligently</span>{" "}
-            Managed
+          {/* Headline */}
+          <h1 className="font-black leading-[0.9] tracking-tighter text-white mb-6" style={{ fontSize: "clamp(3rem, 9vw, 7rem)" }}>
+            TRAIN.<br />
+            <span className="gradient-text">RECOVER.</span><br />
+            PERFORM.
           </h1>
 
-          <p className="text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed mb-10">
-            Swaasthya OS combines cutting-edge AI with world-class fitness and physiotherapy care — seamless booking, personalised plans, real-time progress tracking.
+          <p className="text-white/35 text-lg max-w-lg leading-relaxed mb-10">
+            The AI-powered operating system for elite fitness centers and physiotherapy clinics. From first rep to full recovery.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/booking" className="btn-primary text-sm px-6 py-3">
-              Book Your First Session
-              <ArrowRight className="w-4 h-4" />
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/booking" className="btn-primary px-7 py-3.5 text-[0.78rem]">
+              Book a Session <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link href="/services" className="btn-ghost text-sm px-6 py-3">
+            <Link href="/services" className="btn-neon px-7 py-3.5 text-[0.78rem]">
               Explore Services
             </Link>
           </div>
 
           {/* Stats */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-16 pt-10 border-t border-[#1E1E2A]">
-            {stats.map((s) => (
-              <div key={s.label} className="text-center">
-                <p className="text-2xl sm:text-3xl font-black gradient-text">{s.value}</p>
-                <p className="text-slate-500 text-sm mt-1">{s.label}</p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-0 mt-20 border border-[#141414] rounded-lg overflow-hidden">
+            {stats.map((s, i) => (
+              <div key={s.label} className={`py-6 px-5 text-center ${i !== stats.length - 1 ? "border-r border-[#141414]" : ""} bg-[#0D0D0D]`}>
+                <p className="text-[1.8rem] font-black text-white tracking-tighter leading-none mb-1.5">{s.value}</p>
+                <p className="label-athletic text-white/25">{s.label}</p>
               </div>
             ))}
           </div>
         </div>
+
+        {/* Scroll indicator */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-30">
+          <div className="w-px h-12 bg-gradient-to-b from-[#00D4FF] to-transparent" />
+          <span className="label-athletic text-white/40">Scroll</span>
+        </div>
       </section>
 
-      {/* Services */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-14">
-            <p className="text-sky-400 text-sm font-semibold uppercase tracking-widest mb-3">What We Offer</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white">World-Class Services</h2>
-            <p className="text-slate-500 mt-3 max-w-xl mx-auto">From clinical physiotherapy to elite personal training — expert care under one roof.</p>
+      {/* ── DISCIPLINES ──────────────────────────────────── */}
+      <section className="py-24 px-5 sm:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex items-end justify-between mb-14 gap-8">
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="turf-bar" />
+                <p className="label-athletic text-white/30">What We Offer</p>
+              </div>
+              <h2 className="text-[clamp(1.8rem,4vw,3rem)] font-black text-white tracking-tighter">
+                Four Disciplines.<br />One Operating System.
+              </h2>
+            </div>
+            <Link href="/services" className="hidden sm:flex items-center gap-2 text-[0.72rem] font-bold uppercase tracking-wider text-white/30 hover:text-[#00D4FF] transition-colors whitespace-nowrap">
+              All Services <ChevronRight className="w-4 h-4" />
+            </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {services.map((svc) => {
-              const Icon = svc.icon;
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {disciplines.map((d) => {
+              const Icon = d.icon;
               return (
-                <Link
-                  key={svc.title}
-                  href="/services"
-                  className={`group rounded-2xl p-6 bg-gradient-to-br border card-hover transition-all ${svc.color}`}
-                >
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-4 bg-white/5`}>
-                    <Icon className={`w-5 h-5 ${svc.iconColor}`} />
+                <Link key={d.title} href="/services" className="group premium-card rounded-lg p-6 block">
+                  <div className="flex items-start justify-between mb-8">
+                    <div className="w-10 h-10 rounded" style={{ background: `${d.accent}12`, border: `1px solid ${d.accent}20` }}>
+                      <div className="w-full h-full flex items-center justify-center">
+                        <Icon className="w-5 h-5" style={{ color: d.accent }} />
+                      </div>
+                    </div>
+                    <ChevronRight className="w-4 h-4 text-white/15 group-hover:text-white/40 group-hover:translate-x-0.5 transition-all" />
                   </div>
-                  <h3 className="text-white font-semibold mb-2">{svc.title}</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed">{svc.desc}</p>
-                  <div className={`mt-4 flex items-center gap-1 text-xs font-medium ${svc.iconColor}`}>
-                    Learn more <ChevronRight className="w-3 h-3" />
-                  </div>
+
+                  <div className={`h-0.5 w-8 rounded-full mb-4 ${d.bar}`} />
+                  <p className="label-athletic mb-1" style={{ color: d.accent }}>{d.tag}</p>
+                  <h3 className="text-white font-black text-[0.95rem] mb-3 leading-tight">{d.title}</h3>
+                  <p className="text-white/30 text-[0.78rem] leading-relaxed">{d.desc}</p>
                 </Link>
               );
             })}
@@ -141,39 +175,59 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Features */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#16161E]">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+      {/* ── CINEMATIC DIVIDER ───────────────────────────── */}
+      <section className="relative py-20 overflow-hidden">
+        <div className="absolute inset-0 bg-[#0A0A0A]" />
+        <div className="absolute inset-0" style={{
+          backgroundImage: "repeating-linear-gradient(90deg, #39D353 0px, #39D353 2px, transparent 2px, transparent 80px)",
+          opacity: 0.06,
+        }} />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#080808] via-transparent to-[#080808]" />
+        <div className="relative max-w-4xl mx-auto px-5 sm:px-8 text-center">
+          <p className="text-[clamp(1.5rem,4vw,2.5rem)] font-black text-white/10 uppercase tracking-[0.2em]">
+            STRENGTH · RECOVERY · PERFORMANCE · WELLNESS
+          </p>
+        </div>
+      </section>
+
+      {/* ── WHY SWAASTHYA ────────────────────────────────── */}
+      <section className="py-24 px-5 sm:px-8 bg-[#0A0A0A]">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
-              <p className="text-sky-400 text-sm font-semibold uppercase tracking-widest mb-3">Why Swaasthya OS</p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-5">Built for Modern Wellness</h2>
-              <p className="text-slate-400 leading-relaxed mb-8">
-                We've reimagined the entire wellness experience — from the moment you book to your last recovery session. Every touchpoint is designed around you.
+              <div className="flex items-center gap-3 mb-4">
+                <div className="turf-bar" />
+                <p className="label-athletic text-white/30">The OS Advantage</p>
+              </div>
+              <h2 className="text-[clamp(1.8rem,3.5vw,2.8rem)] font-black text-white tracking-tighter mb-6">
+                Built for the<br /><span className="gold-text">Elite Level</span>
+              </h2>
+              <p className="text-white/35 leading-relaxed mb-8 max-w-md">
+                We've reimagined the entire wellness experience from first contact to final recovery session. Every touchpoint engineered to deliver results.
               </p>
-              <ul className="space-y-3 mb-8">
-                {["Smart AI scheduling", "Real-time progress dashboards", "Certified expert staff", "Personalised recovery plans"].map((item) => (
-                  <li key={item} className="flex items-center gap-3 text-slate-300 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0" />
+              <ul className="space-y-3 mb-10">
+                {["Certified NABH physiotherapists", "AI-powered session scheduling", "Real-time recovery dashboards", "WhatsApp & push reminders"].map((item) => (
+                  <li key={item} className="flex items-center gap-3 text-white/40 text-sm">
+                    <CheckCircle2 className="w-4 h-4 text-[#39D353] shrink-0" />
                     {item}
                   </li>
                 ))}
               </ul>
-              <Link href="/membership" className="btn-primary text-sm">
-                See Membership Plans <ArrowRight className="w-4 h-4" />
+              <Link href="/membership" className="btn-gold text-[0.78rem]">
+                View Membership Plans <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-3">
               {features.map((f) => {
                 const Icon = f.icon;
                 return (
-                  <div key={f.title} className="p-5 rounded-xl border border-[#1E1E2A] bg-[#0F0F14] card-hover">
-                    <div className="w-9 h-9 rounded-lg bg-sky-500/10 flex items-center justify-center mb-3">
-                      <Icon className="w-4 h-4 text-sky-400" />
+                  <div key={f.title} className="premium-card rounded-lg p-5">
+                    <div className="w-8 h-8 rounded bg-[#00D4FF]/8 border border-[#00D4FF]/12 flex items-center justify-center mb-4">
+                      <Icon className="w-3.5 h-3.5 text-[#00D4FF]" />
                     </div>
-                    <h4 className="text-white text-sm font-semibold mb-1.5">{f.title}</h4>
-                    <p className="text-slate-500 text-xs leading-relaxed">{f.desc}</p>
+                    <h4 className="text-white text-[0.82rem] font-black mb-2 leading-tight">{f.title}</h4>
+                    <p className="text-white/25 text-[0.72rem] leading-relaxed">{f.desc}</p>
                   </div>
                 );
               })}
@@ -182,30 +236,36 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto">
+      {/* ── TESTIMONIALS ─────────────────────────────────── */}
+      <section className="py-24 px-5 sm:px-8">
+        <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
-            <p className="text-sky-400 text-sm font-semibold uppercase tracking-widest mb-3">Testimonials</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white">Loved by Members</h2>
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <div className="w-8 h-px bg-[#1A1A1A]" />
+              <p className="label-athletic text-white/30">Member Results</p>
+              <div className="w-8 h-px bg-[#1A1A1A]" />
+            </div>
+            <h2 className="text-[clamp(1.6rem,3.5vw,2.6rem)] font-black text-white tracking-tighter">
+              Real People. Real Outcomes.
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {testimonials.map((t) => (
-              <div key={t.name} className="rounded-2xl border border-[#1E1E2A] bg-[#16161E] p-6 card-hover">
-                <div className="flex items-center gap-0.5 mb-4">
+              <div key={t.name} className="premium-card rounded-lg p-7">
+                <div className="flex items-center gap-0.5 mb-5">
                   {Array.from({ length: t.rating }).map((_, i) => (
-                    <Star key={i} className="w-4 h-4 text-amber-400 fill-amber-400" />
+                    <Star key={i} className="w-3.5 h-3.5 text-[#FFB800] fill-[#FFB800]" />
                   ))}
                 </div>
-                <p className="text-slate-300 text-sm leading-relaxed mb-5">"{t.text}"</p>
+                <p className="text-white/40 text-[0.8rem] leading-relaxed mb-6">"{t.text}"</p>
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-gradient-to-br from-sky-500/30 to-blue-600/30 flex items-center justify-center text-xs font-bold text-sky-400">
+                  <div className="w-8 h-8 rounded bg-[#141414] border border-[#1A1A1A] flex items-center justify-center text-[0.65rem] font-black text-white/40">
                     {t.name.split(" ").map((n) => n[0]).join("")}
                   </div>
                   <div>
-                    <p className="text-white text-sm font-semibold">{t.name}</p>
-                    <p className="text-slate-500 text-xs">{t.role}</p>
+                    <p className="text-white text-[0.8rem] font-bold">{t.name}</p>
+                    <p className="text-white/25 text-[0.68rem]">{t.role}</p>
                   </div>
                 </div>
               </div>
@@ -214,19 +274,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="rounded-3xl border border-sky-500/20 bg-gradient-to-br from-sky-500/10 to-blue-600/10 p-12">
-            <Sparkles className="w-8 h-8 text-sky-400 mx-auto mb-4" />
-            <h2 className="text-3xl font-bold text-white mb-4">Start Your Wellness Journey Today</h2>
-            <p className="text-slate-400 mb-8">Book your first session in under 2 minutes. No commitment required.</p>
+      {/* ── FINAL CTA ─────────────────────────────────────── */}
+      <section className="py-24 px-5 sm:px-8">
+        <div className="max-w-4xl mx-auto">
+          <div className="relative rounded-lg border border-[#1A1A1A] bg-[#0D0D0D] overflow-hidden px-10 py-14 text-center">
+            {/* BG effects */}
+            <div className="absolute inset-0 opacity-60" style={{
+              backgroundImage: "repeating-linear-gradient(90deg, #39D353 0px, #39D353 1px, transparent 1px, transparent 80px)",
+              opacity: 0.04,
+            }} />
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-32 bg-[#00D4FF]/8 blur-[60px] rounded-full" />
+
+            <p className="label-athletic text-[#00D4FF]/60 mb-4 tracking-[0.25em]">Start Today</p>
+            <h2 className="text-[clamp(1.8rem,4vw,3rem)] font-black text-white tracking-tighter mb-4">
+              Your First Session<br />Is One Tap Away
+            </h2>
+            <p className="text-white/30 mb-10 max-w-lg mx-auto">
+              Book in under 2 minutes. Cancel anytime. No commitment required.
+            </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/booking" className="btn-primary text-sm px-8 py-3">
+              <Link href="/booking" className="btn-primary px-8 py-3.5">
                 Book a Session <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link href="/membership" className="btn-ghost text-sm px-8 py-3">
-                View Memberships
+              <Link href="/membership" className="btn-neon px-8 py-3.5">
+                Explore Memberships
               </Link>
             </div>
           </div>

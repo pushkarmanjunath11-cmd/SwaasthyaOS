@@ -1,169 +1,131 @@
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import { CheckCircle2, ArrowRight, Zap, Star, Crown, Sparkles } from "lucide-react";
+import { CheckCircle2, ArrowRight, Zap, Star, Crown, XCircle } from "lucide-react";
 
 const plans = [
   {
-    id: "basic",
-    icon: Zap,
-    name: "Basic",
-    price: "₹1,999",
-    per: "/month",
-    tagline: "Perfect for getting started",
-    color: "slate",
-    features: [
-      "4 sessions per month",
-      "Access to group classes",
-      "Basic progress tracking",
-      "App-based booking",
-      "Email support",
-    ],
-    excluded: ["Personal training sessions", "Priority booking", "AI wellness insights", "Dedicated therapist"],
-    cta: "Get Started",
-    popular: false,
+    id: "basic", icon: Zap, name: "Starter", price: "₹1,999", per: "/month",
+    tagline: "Begin your wellness journey",
+    accent: "#ffffff",
+    features:  ["4 sessions / month", "Group class access", "Basic progress tracking", "App booking"],
+    excluded:  ["Personal training", "Priority booking", "AI insights", "Dedicated physio", "Home visits"],
+    cta: "Get Started", tier: "base",
   },
   {
-    id: "premium",
-    icon: Star,
-    name: "Premium",
-    price: "₹4,499",
-    per: "/month",
-    tagline: "Most popular — best value",
-    color: "sky",
-    features: [
-      "12 sessions per month",
-      "2 personal training sessions",
-      "Full progress dashboard",
-      "Priority booking",
-      "AI wellness insights",
-      "WhatsApp support",
-      "Nutrition guidance",
-    ],
-    excluded: ["Dedicated therapist", "Home visit sessions"],
-    cta: "Start Premium",
-    popular: true,
+    id: "premium", icon: Star, name: "Performance", price: "₹4,499", per: "/month",
+    tagline: "Engineered for results",
+    accent: "#00D4FF",
+    features:  ["12 sessions / month", "2 personal training sessions", "Full analytics dashboard", "Priority booking", "AI wellness insights", "WhatsApp support", "Nutrition guidance"],
+    excluded:  ["Dedicated physio", "Home visits"],
+    cta: "Start Performance", tier: "mid",
   },
   {
-    id: "elite",
-    icon: Crown,
-    name: "Elite",
-    price: "₹8,999",
-    per: "/month",
-    tagline: "Unlimited access, personal care",
-    color: "amber",
-    features: [
-      "Unlimited sessions",
-      "Dedicated physiotherapist",
-      "4 personal training sessions",
-      "AI-powered recovery plan",
-      "Priority 24/7 booking",
-      "Home visit (2/month)",
-      "Nutrition + diet plan",
-      "Quarterly health report",
-    ],
-    excluded: [],
-    cta: "Go Elite",
-    popular: false,
+    id: "elite", icon: Crown, name: "Elite", price: "₹8,999", per: "/month",
+    tagline: "No limits. No compromises.",
+    accent: "#FFB800",
+    features:  ["Unlimited sessions", "Dedicated physiotherapist", "4 PT sessions / month", "AI recovery planning", "24/7 priority booking", "Home visits (2/month)", "Custom nutrition plan", "Quarterly health report"],
+    excluded:  [],
+    cta: "Go Elite", tier: "top",
   },
 ];
 
-const colorMap: Record<string, { ring: string; badge: string; check: string; btn: string; iconBg: string }> = {
-  slate: {
-    ring: "border-[#1E1E2A]",
-    badge: "bg-slate-400/10 text-slate-400",
-    check: "text-slate-400",
-    btn: "btn-ghost",
-    iconBg: "bg-slate-400/10 text-slate-400",
+const tierStyles: Record<string, { card: string; cta: string; accentBar: string }> = {
+  base: {
+    card:     "border-[#1A1A1A] bg-[#0D0D0D]",
+    cta:      "btn-ghost",
+    accentBar: "bg-white/10",
   },
-  sky: {
-    ring: "border-sky-500/30 ring-1 ring-sky-500/20",
-    badge: "bg-sky-500 text-white",
-    check: "text-sky-400",
-    btn: "btn-primary",
-    iconBg: "bg-sky-400/10 text-sky-400",
+  mid: {
+    card:     "border-[#00D4FF]/20 bg-[#0D0D0D] ring-1 ring-[#00D4FF]/10",
+    cta:      "btn-primary",
+    accentBar: "bg-[#00D4FF]",
   },
-  amber: {
-    ring: "border-amber-500/20",
-    badge: "bg-amber-400/10 text-amber-400",
-    check: "text-amber-400",
-    btn: "bg-gradient-to-br from-amber-500 to-orange-500 text-white btn-primary",
-    iconBg: "bg-amber-400/10 text-amber-400",
+  top: {
+    card:     "border-[#FFB800]/15 bg-[#0D0D0D]",
+    cta:      "btn-gold",
+    accentBar: "bg-[#FFB800]",
   },
 };
 
-const faqs = [
-  { q: "Can I upgrade or downgrade my plan anytime?", a: "Yes. Plan changes take effect from the next billing cycle. You can manage everything from the app." },
-  { q: "Is there a long-term contract?", a: "No contracts. All plans are month-to-month. Cancel anytime with no penalty." },
-  { q: "Do unused sessions roll over?", a: "Unused sessions on Basic and Premium plans expire at month-end. Elite is unlimited — no rollover needed." },
-  { q: "What's included in a home visit?", a: "Elite members get 2 home visits per month by a certified physiotherapist or trainer within a 10 km radius." },
-];
-
 export default function MembershipPage() {
   return (
-    <div className="min-h-screen bg-[#0F0F14]">
+    <div className="min-h-screen bg-[#080808]">
       <Navbar />
 
-      {/* Header */}
-      <section className="pt-32 pb-14 px-4 sm:px-6 lg:px-8 text-center hero-bg">
-        <div className="max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-medium mb-6">
-            <Sparkles className="w-3.5 h-3.5" />
-            Membership Plans
+      {/* Hero */}
+      <section className="relative pt-36 pb-16 px-5 sm:px-8 overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-[#FFB800]/4 blur-[120px] rounded-full pointer-events-none" />
+        <div className="relative max-w-3xl mx-auto text-center">
+          <div className="flex items-center justify-center gap-3 mb-5">
+            <div className="h-px w-8 bg-[#FFB800]/40" />
+            <p className="label-athletic text-white/30 tracking-[0.25em]">Membership Plans</p>
+            <div className="h-px w-8 bg-[#FFB800]/40" />
           </div>
-          <h1 className="text-4xl sm:text-5xl font-black text-white mb-4">
-            Invest in Your <span className="gradient-text">Wellbeing</span>
+          <h1 className="text-[clamp(2.5rem,7vw,5rem)] font-black text-white tracking-tighter leading-[0.9] mb-5">
+            INVEST IN YOUR<br /><span className="gold-text">PERFORMANCE</span>
           </h1>
-          <p className="text-slate-400 text-lg leading-relaxed">
-            Flexible plans that fit your goals and budget. No hidden charges — just results.
+          <p className="text-white/30 text-lg max-w-xl mx-auto leading-relaxed">
+            Three tiers. Zero contracts. One goal — peak performance and recovery, month after month.
           </p>
         </div>
       </section>
 
       {/* Plans */}
-      <section className="py-10 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+      <section className="pb-20 px-5 sm:px-8">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-5">
           {plans.map((plan) => {
             const Icon = plan.icon;
-            const c = colorMap[plan.color];
+            const ts = tierStyles[plan.tier];
             return (
-              <div key={plan.id} className={`relative rounded-2xl border bg-[#16161E] p-7 flex flex-col card-hover ${c.ring}`}>
-                {plan.popular && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-[10px] font-bold bg-gradient-to-r from-sky-500 to-blue-600 text-white whitespace-nowrap">
-                    Most Popular
-                  </span>
+              <div key={plan.id} className={`relative rounded-lg border overflow-hidden flex flex-col ${ts.card}`}>
+                {/* Accent bar */}
+                <div className={`h-0.5 ${ts.accentBar}`} />
+
+                {plan.tier === "mid" && (
+                  <div className="absolute top-0 left-0 right-0 pointer-events-none">
+                    <div className="h-px bg-gradient-to-r from-transparent via-[#00D4FF]/50 to-transparent" />
+                  </div>
                 )}
 
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-4 ${c.iconBg}`}>
-                  <Icon className="w-5 h-5" />
+                <div className="p-7 flex flex-col flex-1">
+                  {plan.tier === "mid" && (
+                    <span className="self-start text-[0.6rem] font-black uppercase tracking-[0.12em] text-[#00D4FF] bg-[#00D4FF]/8 border border-[#00D4FF]/15 px-2.5 py-1 rounded mb-4">
+                      Most Popular
+                    </span>
+                  )}
+
+                  <div className="w-10 h-10 rounded flex items-center justify-center mb-5" style={{ background: `${plan.accent}12`, border: `1px solid ${plan.accent}20` }}>
+                    <Icon className="w-5 h-5" style={{ color: plan.accent }} />
+                  </div>
+
+                  <p className="label-athletic mb-0.5" style={{ color: plan.accent }}>{plan.name}</p>
+                  <p className="text-white/20 text-[0.68rem] mb-5">{plan.tagline}</p>
+
+                  <div className="mb-7">
+                    <span className="text-[2.2rem] font-black text-white tracking-tighter leading-none">{plan.price}</span>
+                    <span className="text-white/25 text-sm ml-1">{plan.per}</span>
+                  </div>
+
+                  <ul className="space-y-2.5 mb-7 flex-1">
+                    {plan.features.map((f) => (
+                      <li key={f} className="flex items-start gap-2.5 text-[0.78rem] text-white/50">
+                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: plan.accent }} />
+                        {f}
+                      </li>
+                    ))}
+                    {plan.excluded.map((f) => (
+                      <li key={f} className="flex items-start gap-2.5 text-[0.72rem] text-white/15 line-through">
+                        <XCircle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-white/10" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <Link href="/booking" className={`${ts.cta} w-full justify-center`}>
+                    {plan.cta} <ArrowRight className="w-4 h-4" />
+                  </Link>
                 </div>
-
-                <h2 className="text-xl font-bold text-white mb-0.5">{plan.name}</h2>
-                <p className="text-xs text-slate-500 mb-5">{plan.tagline}</p>
-
-                <div className="mb-6">
-                  <span className="text-3xl font-black text-white">{plan.price}</span>
-                  <span className="text-slate-500 text-sm">{plan.per}</span>
-                </div>
-
-                <ul className="space-y-2.5 mb-6 flex-1">
-                  {plan.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2.5 text-sm text-slate-300">
-                      <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${c.check}`} />
-                      {f}
-                    </li>
-                  ))}
-                  {plan.excluded.map((f) => (
-                    <li key={f} className="flex items-start gap-2.5 text-sm text-slate-600 line-through">
-                      <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-slate-700" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-
-                <Link href="/booking" className={`${c.btn} w-full justify-center`}>
-                  {plan.cta} <ArrowRight className="w-4 h-4" />
-                </Link>
               </div>
             );
           })}
@@ -171,20 +133,23 @@ export default function MembershipPage() {
       </section>
 
       {/* Add-ons */}
-      <section className="py-14 px-4 sm:px-6 lg:px-8 bg-[#16161E]">
+      <section className="py-16 px-5 sm:px-8 border-t border-[#0F0F0F] bg-[#0A0A0A]">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl font-bold text-white text-center mb-8">Add-On Services</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="text-center mb-10">
+            <p className="label-athletic text-white/25 mb-2">Flexibility</p>
+            <h2 className="text-2xl font-black text-white tracking-tight">Add-On Services</h2>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {[
-              { name: "Extra Session", price: "₹400", desc: "One-off top-up session" },
-              { name: "Nutrition Plan", price: "₹999/mo", desc: "Custom diet plan by nutritionist" },
-              { name: "Home Visit", price: "₹1,200", desc: "Physio or trainer at your door" },
-              { name: "Body Composition", price: "₹500", desc: "DEXA scan + analysis report" },
+              { name: "Extra Session",     price: "₹400",    desc: "One-off top-up" },
+              { name: "Nutrition Plan",    price: "₹999/mo", desc: "Custom diet by nutritionist" },
+              { name: "Home Visit",        price: "₹1,200",  desc: "Physio or trainer at home" },
+              { name: "Body Composition",  price: "₹500",    desc: "DEXA scan + report" },
             ].map((a) => (
-              <div key={a.name} className="p-4 rounded-xl border border-[#1E1E2A] bg-[#0F0F14] card-hover text-center">
-                <p className="text-white font-semibold text-sm mb-1">{a.name}</p>
-                <p className="text-sky-400 font-bold mb-2">{a.price}</p>
-                <p className="text-slate-500 text-xs">{a.desc}</p>
+              <div key={a.name} className="premium-card rounded-lg p-5 text-center">
+                <p className="text-white font-black text-[0.85rem] mb-1">{a.name}</p>
+                <p className="gradient-text font-black text-sm mb-1.5">{a.price}</p>
+                <p className="text-white/25 text-[0.68rem]">{a.desc}</p>
               </div>
             ))}
           </div>
@@ -192,14 +157,22 @@ export default function MembershipPage() {
       </section>
 
       {/* FAQ */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8">
+      <section className="py-16 px-5 sm:px-8">
         <div className="max-w-3xl mx-auto">
-          <h2 className="text-2xl font-bold text-white text-center mb-10">Frequently Asked Questions</h2>
-          <div className="space-y-4">
-            {faqs.map((faq) => (
-              <div key={faq.q} className="rounded-xl border border-[#1E1E2A] bg-[#16161E] p-5">
-                <h4 className="text-white font-semibold text-sm mb-2">{faq.q}</h4>
-                <p className="text-slate-400 text-sm leading-relaxed">{faq.a}</p>
+          <h2 className="text-2xl font-black text-white tracking-tight text-center mb-10">Common Questions</h2>
+          <div className="space-y-3">
+            {[
+              { q: "Can I change plans anytime?", a: "Yes — upgrades and downgrades take effect from the next billing cycle. Manage everything in the app." },
+              { q: "Any long-term contract?", a: "No contracts, no lock-ins. All plans are month-to-month. Cancel anytime with no penalty." },
+              { q: "Do unused sessions roll over?", a: "Starter and Performance sessions expire monthly. Elite is unlimited — no rollover needed." },
+              { q: "What's included in a home visit?", a: "2 home visits/month for Elite members — certified physio or trainer within a 10 km radius." },
+            ].map((faq) => (
+              <div key={faq.q} className="premium-card rounded-lg p-5">
+                <div className="flex items-center gap-3 mb-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#00D4FF] shadow-[0_0_6px_rgba(0,212,255,0.8)]" />
+                  <h4 className="text-white font-bold text-[0.82rem]">{faq.q}</h4>
+                </div>
+                <p className="text-white/30 text-[0.75rem] leading-relaxed pl-4">{faq.a}</p>
               </div>
             ))}
           </div>

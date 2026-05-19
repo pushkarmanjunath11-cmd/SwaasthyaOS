@@ -4,36 +4,27 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Activity,
-  LayoutDashboard,
-  CalendarDays,
-  Users,
-  Clock,
-  ChevronLeft,
-  ChevronRight,
-  Sparkles,
-  Bell,
-  Settings,
-  LogOut,
-  TrendingUp,
+  LayoutDashboard, CalendarDays, Users, Clock,
+  TrendingUp, Sparkles, Bell, Settings, LogOut,
+  ChevronLeft, ChevronRight, Zap,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
   {
-    group: "Main",
+    group: "Core",
     items: [
-      { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
-      { href: "/dashboard/bookings", label: "Bookings", icon: CalendarDays, badge: 5 },
-      { href: "/dashboard/customers", label: "Customers", icon: Users },
-      { href: "/dashboard/staff", label: "Staff Schedule", icon: Clock },
+      { href: "/dashboard",           label: "Overview",      icon: LayoutDashboard },
+      { href: "/dashboard/bookings",  label: "Bookings",      icon: CalendarDays,  badge: 5 },
+      { href: "/dashboard/customers", label: "Members",       icon: Users },
+      { href: "/dashboard/staff",     label: "Staff",         icon: Clock },
     ],
   },
   {
-    group: "Analytics",
+    group: "Intelligence",
     items: [
-      { href: "/dashboard/analytics", label: "Reports", icon: TrendingUp },
-      { href: "/dashboard/ai", label: "AI Assistant", icon: Sparkles },
+      { href: "/dashboard/analytics", label: "Analytics",     icon: TrendingUp },
+      { href: "/dashboard/ai",        label: "AI Assistant",  icon: Sparkles },
     ],
   },
 ];
@@ -43,33 +34,33 @@ export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside
-      className={cn(
-        "fixed left-0 top-0 bottom-0 z-40 flex flex-col transition-all duration-300 border-r border-[#1E1E2A]",
-        "bg-[#0F0F14]",
-        collapsed ? "w-16" : "w-60"
-      )}
-    >
+    <aside className={cn(
+      "fixed left-0 top-0 bottom-0 z-40 flex flex-col transition-all duration-300",
+      "bg-[#080808] border-r border-[#141414]",
+      collapsed ? "w-[56px]" : "w-[220px]"
+    )}>
+
       {/* Logo */}
-      <div className="flex items-center gap-3 px-4 h-16 border-b border-[#1E1E2A] shrink-0">
-        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(14,165,233,0.4)]">
-          <Activity className="w-4 h-4 text-white" />
+      <div className="flex items-center gap-3 px-4 h-[60px] border-b border-[#141414] shrink-0">
+        <div className="relative w-7 h-7 shrink-0">
+          <div className="absolute inset-0 rounded bg-[#00D4FF]/20 blur-sm" />
+          <div className="relative w-7 h-7 rounded bg-[#080808] border border-[#00D4FF]/40 flex items-center justify-center">
+            <div className="w-2 h-2 rounded-full bg-[#00D4FF] shadow-[0_0_8px_rgba(0,212,255,0.8)]" />
+          </div>
         </div>
         {!collapsed && (
-          <span className="font-bold text-white text-sm tracking-wide whitespace-nowrap overflow-hidden">
-            SWAASTHYA<span className="gradient-text"> OS</span>
+          <span className="font-black text-white text-[0.7rem] tracking-[0.2em] uppercase whitespace-nowrap">
+            Swaasthya <span className="gradient-text">OS</span>
           </span>
         )}
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 overflow-y-auto py-4 px-2 space-y-6">
+      <nav className="flex-1 overflow-y-auto py-4 px-2 space-y-5">
         {navItems.map((group) => (
           <div key={group.group}>
             {!collapsed && (
-              <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-600 px-3 mb-2">
-                {group.group}
-              </p>
+              <p className="label-athletic px-3 mb-2">{group.group}</p>
             )}
             <ul className="space-y-0.5">
               {group.items.map((item) => {
@@ -80,23 +71,21 @@ export default function Sidebar() {
                     <Link
                       href={item.href}
                       className={cn(
-                        "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 group relative",
+                        "flex items-center gap-3 px-3 py-2.5 rounded text-[0.75rem] font-semibold uppercase tracking-[0.08em] transition-all relative group",
                         active
-                          ? "bg-sky-500/15 text-sky-400 border border-sky-500/20"
-                          : "text-slate-500 hover:text-slate-200 hover:bg-white/5"
+                          ? "text-[#00D4FF] bg-[#00D4FF]/8"
+                          : "text-white/25 hover:text-white/70 hover:bg-white/3"
                       )}
                     >
-                      <Icon className={cn("w-4 h-4 shrink-0", active ? "text-sky-400" : "group-hover:text-slate-300")} />
-                      {!collapsed && (
-                        <span className="flex-1 whitespace-nowrap">{item.label}</span>
+                      {active && (
+                        <span className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 bg-[#00D4FF] rounded-r-full shadow-[0_0_8px_rgba(0,212,255,0.8)]" />
                       )}
+                      <Icon className={cn("w-3.5 h-3.5 shrink-0", active ? "text-[#00D4FF]" : "")} />
+                      {!collapsed && <span className="flex-1">{item.label}</span>}
                       {!collapsed && "badge" in item && item.badge && (
-                        <span className="text-[10px] font-bold bg-sky-500 text-white rounded-full w-4 h-4 flex items-center justify-center">
+                        <span className="text-[9px] font-black bg-[#00D4FF] text-black rounded-full w-4 h-4 flex items-center justify-center">
                           {item.badge}
                         </span>
-                      )}
-                      {collapsed && active && (
-                        <span className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-6 bg-sky-400 rounded-r-full" />
                       )}
                     </Link>
                   </li>
@@ -107,34 +96,25 @@ export default function Sidebar() {
         ))}
       </nav>
 
-      {/* AI Assistant teaser */}
+      {/* AI teaser */}
       {!collapsed && (
-        <div className="mx-2 mb-3 p-3 rounded-xl bg-gradient-to-br from-sky-500/10 to-blue-600/10 border border-sky-500/20">
-          <div className="flex items-center gap-2 mb-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-sky-400" />
-            <span className="text-xs font-semibold text-sky-400">AI Assistant</span>
+        <div className="mx-2 mb-3 p-3 rounded border border-[#00D4FF]/10 bg-[#00D4FF]/4">
+          <div className="flex items-center gap-2 mb-1">
+            <Sparkles className="w-3 h-3 text-[#00D4FF]" />
+            <span className="text-[0.65rem] font-black uppercase tracking-[0.15em] text-[#00D4FF]">AI Assistant</span>
           </div>
-          <p className="text-[11px] text-slate-500 leading-relaxed">
-            Ask anything about your clinic operations
-          </p>
-          <Link href="/dashboard/ai" className="mt-2 text-[11px] text-sky-400 font-medium hover:text-sky-300 flex items-center gap-1">
-            Open chat →
+          <p className="text-[0.65rem] text-white/25 leading-relaxed">Operational intelligence for your facility</p>
+          <Link href="/dashboard/ai" className="mt-2 text-[0.65rem] text-[#00D4FF]/70 font-bold uppercase tracking-wider hover:text-[#00D4FF] flex items-center gap-1 transition-colors">
+            Open →
           </Link>
         </div>
       )}
 
-      {/* Bottom actions */}
-      <div className="border-t border-[#1E1E2A] px-2 py-3 space-y-0.5">
-        {[
-          { icon: Bell, label: "Notifications" },
-          { icon: Settings, label: "Settings" },
-          { icon: LogOut, label: "Sign Out" },
-        ].map(({ icon: Icon, label }) => (
-          <button
-            key={label}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-500 hover:text-slate-200 hover:bg-white/5 transition-all"
-          >
-            <Icon className="w-4 h-4 shrink-0" />
+      {/* Bottom */}
+      <div className="border-t border-[#141414] px-2 py-3 space-y-0.5">
+        {[{ icon: Bell, label: "Notifications" }, { icon: Settings, label: "Settings" }, { icon: LogOut, label: "Sign Out" }].map(({ icon: Icon, label }) => (
+          <button key={label} className="w-full flex items-center gap-3 px-3 py-2.5 rounded text-white/20 hover:text-white/50 hover:bg-white/3 transition-all text-[0.7rem] font-semibold uppercase tracking-[0.08em]">
+            <Icon className="w-3.5 h-3.5 shrink-0" />
             {!collapsed && <span>{label}</span>}
           </button>
         ))}
@@ -143,7 +123,7 @@ export default function Sidebar() {
       {/* Collapse toggle */}
       <button
         onClick={() => setCollapsed(!collapsed)}
-        className="absolute -right-3 top-20 w-6 h-6 rounded-full bg-[#1E1E2A] border border-[#2A2A38] flex items-center justify-center text-slate-400 hover:text-white hover:border-sky-500/50 transition-all"
+        className="absolute -right-3 top-[76px] w-6 h-6 rounded-full bg-[#111] border border-[#242424] flex items-center justify-center text-white/30 hover:text-[#00D4FF] hover:border-[#00D4FF]/30 transition-all shadow-xl"
       >
         {collapsed ? <ChevronRight className="w-3 h-3" /> : <ChevronLeft className="w-3 h-3" />}
       </button>
